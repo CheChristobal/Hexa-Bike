@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 100px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+    <h2>Acceso Administrador</h2>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="password" name="password" placeholder="Contraseña Maestra" required 
+               style="width: 100%; padding: 12px; margin: 20px 0; border: 1px solid #ddd; border-radius: 5px;">
+        <button type="submit" class="btn" style="width: 100%; border: none;">Entrar al Panel</button>
+    </form>
+    <p><a href="/" style="color: #777; font-size: 0.8rem; text-decoration: none;">← Volver al sitio</a></p>
+</div>
+{% endblock %}

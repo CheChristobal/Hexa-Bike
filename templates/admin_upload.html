@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 30px;">
+    
+    <section class="admin-card" style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); height: fit-content;">
+        <h2 style="text-align: center; color: var(--main); margin-bottom: 20px;">Añadir Nuevo Producto</h2>
+        
+        <form action="/admin-hexa-2026" method="POST" enctype="multipart/form-data">
+            <div style="margin-bottom: 15px;">
+                <label>Nombre del Producto</label>
+                <input type="text" name="nombre" placeholder="Ej: Neumático Maxxis Ardent" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Imagen del Producto</label>
+                <input type="file" name="imagen" accept="image/*" style="width: 100%; padding: 10px; margin-top: 5px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Categoría</label>
+                <select name="categoria" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="Repuesto">⚙️ Transmisión (Cadenas, piñones)</option>
+                    <option value="Frenos">🛑 Frenos (Pastillas, discos)</option>
+                    <option value="Neumáticos">🛞 Neumáticos y Cámaras</option>
+                    <option value="Accesorio">🔦 Accesorios (Luces, candados)</option>
+                    <option value="Componente">🔧 Componentes (Manubrios, sillines)</option>
+                    <option value="Vestuario">👕 Vestuario y Cascos</option>
+                    <option value="Herramientas">🛠️ Herramientas y Lubricación</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Precio (CLP)</label>
+                <input type="number" name="precio" placeholder="Ej: 25000" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Descripción Corta</label>
+                <textarea name="descripcion" rows="3" placeholder="Detalles técnicos..." style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer; padding: 12px; font-weight: bold;">🚀 Publicar en Tienda</button>
+        </form>
+    </section>
+
+    <section class="admin-card" style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color: #333; margin-bottom: 20px;">Inventario Actual</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                <thead>
+                    <tr style="background: #f8f8f8; text-align: left; border-bottom: 2px solid #eee;">
+                        <th style="padding: 10px;">Producto</th>
+                        <th style="padding: 10px;">Cat.</th>
+                        <th style="padding: 10px;">Precio</th>
+                        <th style="padding: 10px;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in productos %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 10px;"><strong>{{ p.nombre }}</strong></td>
+                        <td style="padding: 10px;"><small>{{ p.categoria }}</small></td>
+                        <td style="padding: 10px;">${{ "{:,.0f}".format(p.precio) }}</td>
+                        <td style="padding: 10px;">
+                            <a href="{{ url_for('eliminar', id=p.id) }}" 
+                               onclick="return confirm('¿Seguro que quieres borrar este producto?')" 
+                               style="color: #e74c3c; text-decoration: none; font-weight: bold;">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 20px; color: #999;">No hay productos en la base de datos.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="/logout" style="color: #777; text-decoration: none;">Cerrar Sesión</a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

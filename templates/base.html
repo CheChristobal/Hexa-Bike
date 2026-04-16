@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEXA-Bike | Taller Especializado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container nav-flex">
+                <div class="logo">
+                    <span class="hexa">HEXA</span>-BIKE
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/repuestos">Tienda</a></li>
+                    <li><a href="#contacto">Ubicación</a></li>
+                    <li><a href="https://wa.me/56936445184" target="_blank" class="btn-wssp-nav">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <section id="contacto" class="info-extra">
+        <div class="container grid-info">
+            <div class="info-box">
+                <h3>Horarios de Atención</h3>
+                <p>Lunes a Viernes: 10:00 - 19:00 hrs</p>
+                <p>Sábado: 10:00 - 14:00 hrs</p>
+                <p>Domingo: Cerrado</p>
+            </div>
+            <div class="info-box">
+                <h3>Nuestra Ubicación</h3>
+                <p>📍 Pasaje Principal 901</p>
+                <p>Independencia, Santiago</p>
+                <small>Retira tus compras de la tienda aquí.</small>
+            </div>
+            <div class="info-box">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://instagram.com/HexaBikeCl" class="social-btn instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                  
+                    <a href="https://wa.me/56936445184" class="social-btn whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/56936445184?text=Hola%20HEXA-Bike,%20necesito%20ayuda%20con..." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+        <span>¿Necesitas ayuda?</span>
+    </a>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 <strong>HEXA-Bike</strong> - Pasión por el ciclismo.</p>
+            <p>Diseñado para ciclistas por ciclistas.</p>
+        </div>
+    </footer>
+</body>
+</html>

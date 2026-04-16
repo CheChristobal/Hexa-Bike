@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-main">
+    <div class="hero-overlay">
+        <h1>HEXA-BIKES</h1>
+        <p class="subtitle">Especialistas en Mountain Bike, Ruta y Urbanas</p>
+        <div class="hero-btns">
+            <a href="#servicios" class="btn-primary">Ver Servicios</a>
+            <a href="/repuestos" class="btn-secondary">Explorar Tienda</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="grid-features">
+        <div class="feature-item">
+            <span class="icon">🛠️</span>
+            <h3>Mecánica Especializada</h3>
+            <p>Desde ajustes básicos hasta purgado de frenos hidráulicos y mantención de suspensiones.</p>
+        </div>
+        <div class="feature-item">
+            <span class="icon">⏱️</span>
+            <h3>Entrega Rápida</h3>
+            <p>Sabemos que tu bici es tu transporte o tu pasión. Nos comprometemos con plazos reales.</p>
+        </div>
+        <div class="feature-item">
+            <span class="icon">🧼</span>
+            <h3>Limpieza Incluida</h3>
+            <p>Todos nuestros servicios de mantenimiento incluyen limpieza de cuadro y desengrase de transmisión.</p>
+        </div>
+    </div>
+</section>
+
+<h2 id="servicios" class="section-title">Servicios de Mantenimiento</h2>
+<div class="grid">
+    {% for m in mantenimientos %}
+    <div class="card">
+        <div class="card-header">
+            <h3>{{ m.nombre }}</h3>
+        </div>
+        <p class="precio">${{ "{:,.0f}".format(m.precio) }}</p>
+        
+        <ul class="service-details">
+            {% for detalle in m.detalles %}
+                <li>✅ {{ detalle }}</li>
+            {% endfor %}
+        </ul>
+        
+        <a href="https://wa.me/56936445184?text=Hola HEXA-BIKE, quiero agendar: {{ m.nombre }}" class="btn">
+            Agendar por WhatsApp
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<section class="workflow">
+    <h2 class="section-title">¿Cómo funciona el taller?</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Agendas</h4>
+            <p>Escríbenos para coordinar el día de recepción.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Diagnóstico</h4>
+            <p>Evaluamos tu bici y te enviamos el presupuesto final.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>¡A Pedalear!</h4>
+            <p>Te avisamos cuando esté lista para el retiro.</p>
+        </div>
+    </div>
+</section>
+
+<section class="faq">
+    <h2 class="section-title">Preguntas Frecuentes</h2>
+    <div class="faq-container">
+        <details>
+            <summary>¿Cuánto demoran en un mantenimiento general?</summary>
+            <p>Normalmente entre 24 a 48 horas hábiles, dependiendo de la disponibilidad de repuestos.</p>
+        </details>
+        <details>
+            <summary>¿Tienen garantía los trabajos?</summary>
+            <p>Sí, todos nuestros servicios cuentan con 15 días de garantía técnica por ajustes realizados.</p>
+        </details>
+        <details>
+            <summary>¿Reciben cualquier tipo de bicicleta?</summary>
+            <p>¡Claro! Trabajamos con MTB, Ruta, Urbanas y BMX. No trabajamos con motores eléctricos por el momento.</p>
+        </details>
+    </div>
+</section>
+{% endblock %}

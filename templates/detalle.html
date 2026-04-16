@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="detalle-container">
+    <nav class="breadcrumb">
+        <a href="/repuestos">← Volver al catálogo</a>
+    </nav>
+
+    <div class="producto-main">
+        <div class="producto-galeria">
+            {% if producto.imagen %}
+                <img src="{{ url_for('static', filename='uploads/' + producto.imagen) }}" alt="{{ producto.nombre }}" class="img-principal">
+            {% else %}
+                <div class="no-image-detalle">
+                    <i class="fas fa-bicycle"></i>
+                    <p>Imagen no disponible</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="producto-info">
+            <span class="badge-cat">{{ producto.categoria }}</span>
+            <h1>{{ producto.nombre }}</h1>
+            <p class="precio-detalle">${{ "{:,.0f}".format(producto.precio) }}</p>
+            
+            <div class="descripcion-box">
+                <h3>Descripción Técnica</h3>
+                <p>{{ producto.descripcion if producto.descripcion else "Sin descripción detallada disponible." }}</p>
+            </div>
+
+            <div class="acciones-detalle">
+                <a href="https://wa.me/56936445184?text=Hola! Me interesa el producto: {{ producto.nombre }} (ID: {{ producto.id }})" 
+                   class="btn-comprar" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidad
+                </a>
+                <p class="stock-aviso">📍 Disponible para retiro en Pasaje Principal 901</p>
+            </div>
+        </div>
+    </div>
+
+    {% if relacionados %}
+    <section class="relacionados">
+        <h2 class="section-title">Productos Similares</h2>
+        <div class="grid">
+            {% for r in relacionados %}
+            <div class="card">
+                <a href="{{ url_for('detalle_producto', id=r.id) }}" style="text-decoration: none; color: inherit;">
+                    <div class="card-image-sm">
+                        {% if r.imagen %}
+                            <img src="{{ url_for('static', filename='uploads/' + r.imagen) }}" alt="{{ r.nombre }}">
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h4>{{ r.nombre }}</h4>
+                        <p class="precio">${{ "{:,.0f}".format(r.precio) }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

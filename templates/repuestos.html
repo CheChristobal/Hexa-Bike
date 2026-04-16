@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="shop-header">
+    <h1>Catálogo de Componentes</h1>
+    <p>Solo trabajamos con marcas líderes para asegurar la durabilidad de tu bicicleta.</p>
+</section>
+
+<div class="categories-bar">
+    <div class="cat-item active" onclick="filterCategory('todas', event)">Todas</div>
+    <div class="cat-item" onclick="filterCategory('Repuesto', event)">⚙️ Transmisión</div>
+    <div class="cat-item" onclick="filterCategory('Frenos', event)">🛑 Frenos</div>
+    <div class="cat-item" onclick="filterCategory('Neumáticos', event)">🛞 Neumáticos</div>
+    <div class="cat-item" onclick="filterCategory('Accesorio', event)">🔦 Accesorios</div>
+    <div class="cat-item" onclick="filterCategory('Componente', event)">🔧 Componentes</div>
+    <div class="cat-item" onclick="filterCategory('Vestuario', event)">👕 Vestuario</div>
+    <div class="cat-item" onclick="filterCategory('Herramientas', event)">🛠️ Herramientas</div>
+</div>
+
+<hr>
+
+<div class="shop-container">
+    <aside class="sidebar">
+        <h3>¿No encuentras lo que buscas?</h3>
+        <p>Si necesitas un repuesto específico que no está en el catálogo, podemos importarlo por ti.</p>
+        <a href="https://wa.me/56936445184?text=Hola, busco un repuesto que no está en la web" class="btn-outline">Pedir encargo</a>
+    </aside>
+
+    <div class="main-products">
+        <div class="grid" id="products-grid">
+            {% for p in productos %}
+            <div class="card" data-category="{{ p.categoria }}">
+                <a href="{{ url_for('detalle_producto', id=p.id) }}" class="card-link">
+                    <div class="card-image">
+                        {% if p.imagen %}
+                            <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}" alt="{{ p.nombre }}" loading="lazy">
+                        {% else %}
+                            <div class="no-image">
+                                <i class="fas fa-bicycle"></i>
+                                <p>Sin imagen</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </a>
+
+                <div class="card-content">
+                    <div class="card-badge">{{ p.categoria }}</div>
+                    
+                    <a href="{{ url_for('detalle_producto', id=p.id) }}" style="text-decoration: none; color: inherit;">
+                        <h3 class="product-title">{{ p.nombre }}</h3>
+                    </a>
+
+                    <p class="description">{{ p.descripcion[:80] }}{% if p.descripcion|length > 80 %}...{% endif %}</p>
+                    <p class="precio">${{ "{:,.0f}".format(p.precio) }}</p>
+                    
+                    <div class="card-actions-grid">
+                        <a href="{{ url_for('detalle_producto', id=p.id) }}" class="btn-secondary-sm">
+                            <i class="fas fa-eye"></i> Ver Detalle
+                        </a>
+                        <a href="https://wa.me/56936445184?text=Consulta por: {{ p.nombre }}" class="btn-sm">
+                            <i class="fab fa-whatsapp"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>Estamos actualizando nuestro stock para 2026.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+function filterCategory(category, event) {
+    const cards = document.querySelectorAll('.card');
+    const buttons = document.querySelectorAll('.cat-item');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'todas' || cardCategory === category) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+
+<style>
+/* Ajustes para las nuevas acciones en la tarjeta */
+
+</style>
+
+{% endblock %}
